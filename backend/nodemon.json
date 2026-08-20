@@ -1,0 +1,5 @@
+{
+    "watch": ["server.js", "src", ".env"],
+    "ext": "js,cjs,mjs,json",
+    "exec": "node --import ./register-alias.mjs server.js"
+}

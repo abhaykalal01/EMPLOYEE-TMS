@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --surface: #0b1120;
+  --surface-strong: #020617;
+  --border: #1f2937;
+  --muted: #94a3b8;
+  --app-bg: #020617;
+  --app-surface: #0f172a;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: #f8fafc;
+  --app-text-secondary: #94a3b8;
+  --app-text-muted: #64748b;
+  --accent-from: #7c3aed;
+  --accent-to: #2563eb;
+  --accent-border: rgba(124, 58, 237, 0.4);
+  --accent-hover: #a78bfa;
+  --app-surface-inset: rgba(255, 255, 255, 0.04);
+  --app-surface-subtle: rgba(255, 255, 255, 0.05);
+  --app-surface-subtle-hover: rgba(255, 255, 255, 0.09);
+  --shadow-soft: rgba(2, 6, 23, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-strong: #f8fafc;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-border: rgba(15, 23, 42, 0.1);
+  --app-text: #0f172a;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748b;
+  --accent-from: #7c3aed;
+  --accent-to: #2563eb;
+  --accent-border: rgba(124, 58, 237, 0.35);
+  --accent-hover: #6d28d9;
+  --app-surface-inset: rgba(15, 23, 42, 0.03);
+  --app-surface-subtle: rgba(15, 23, 42, 0.05);
+  --app-surface-subtle-hover: rgba(15, 23, 42, 0.09);
+  --shadow-soft: rgba(15, 23, 42, 0.12);
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(59, 130, 246, 0.12), transparent 28%),
+    linear-gradient(180deg, var(--app-bg) 0%, var(--surface) 100%);
+  color: var(--foreground);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(148, 163, 184, 0.1);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.2) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* EmptyState hover states (CSS-only so the component stays a Server Component) */
+.empty-state-icon {
+  background: var(--app-surface-subtle);
+}
+
+.empty-state-action {
+  box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.empty-state-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.6);
+}
+
+.empty-state-clear {
+  background: var(--app-surface-subtle);
+  transition: all 0.2s ease;
+}
+
+.empty-state-clear:hover {
+  background: var(--app-surface-subtle-hover);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+/* Dark scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
