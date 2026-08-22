@@ -22,7 +22,7 @@ const notificationSchema = new mongoose.Schema(
         },
         type: {
             type: String,
-            enum: ["task_assigned", "task_updated", "task_deleted", "task_status_updated", "task_comment"],
+            enum: ["task_assigned", "task_updated", "task_deleted", "task_status_updated", "task_comment", "github_issue_updated", "github_pr_updated"],
             default: "task_assigned",
         },
         taskId: {

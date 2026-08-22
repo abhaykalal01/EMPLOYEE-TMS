@@ -8,6 +8,21 @@ function serializeTask(task) {
     return {
         ...task,
         _id: task._id.toString(),
+        taskKey: task.taskKey ?? null,
+        githubIssue: task.githubIssue?.issueId
+            ? {
+                repositoryId: task.githubIssue.repositoryId?.toString?.() ?? null,
+                githubRepositoryId: task.githubIssue.githubRepositoryId,
+                repositoryFullName: task.githubIssue.repositoryFullName,
+                issueId: task.githubIssue.issueId,
+                issueNumber: task.githubIssue.issueNumber,
+                nodeId: task.githubIssue.nodeId,
+                url: task.githubIssue.url,
+                state: task.githubIssue.state,
+                syncEnabled: Boolean(task.githubIssue.syncEnabled),
+                lastSyncedAt: task.githubIssue.lastSyncedAt || null,
+            }
+            : null,
         assignedTo: assignedTo
             ? {
                 _id: assignedTo._id?.toString?.() ?? String(assignedTo._id ?? assignedTo),
@@ -24,7 +39,7 @@ export async function getTasks() {
     const tasks = await Task.find()
         .populate("assignedTo", "name email")
         .lean()
-        .select("_id title status assignedTo createdAt updatedAt")
+        .select("_id title taskKey status assignedTo githubIssue createdAt updatedAt")
         .sort({ createdAt: -1 });
 
     return tasks.map(serializeTask);
@@ -49,7 +64,7 @@ export async function getTasksPaginated({ page = 1, limit = 10, search = "" } = 
         Task.find(query)
             .populate("assignedTo", "name email")
             .lean()
-            .select("_id title status assignedTo createdAt updatedAt")
+            .select("_id title taskKey status assignedTo githubIssue createdAt updatedAt")
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(normalizedLimit),
@@ -77,7 +92,7 @@ export async function getTasksForUser(user) {
     const tasks = await Task.find(query)
         .populate("assignedTo", "name email")
         .lean()
-        .select("_id title status assignedTo createdAt updatedAt")
+        .select("_id title taskKey status assignedTo githubIssue createdAt updatedAt")
         .sort({ createdAt: -1 });
 
     return tasks.map(serializeTask);
@@ -105,7 +120,7 @@ export async function getTasksForUserPaginated({ user, page = 1, limit = 10, sta
         Task.find(query)
             .populate("assignedTo", "name email")
             .lean()
-            .select("_id title status assignedTo createdAt updatedAt")
+            .select("_id title taskKey status assignedTo githubIssue createdAt updatedAt")
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(normalizedLimit),
@@ -132,7 +147,7 @@ export async function getTaskById(id) {
     const task = await Task.findById(id)
         .populate("assignedTo", "name email")
         .lean()
-        .select("_id title status assignedTo createdAt updatedAt");
+        .select("_id title taskKey status assignedTo githubIssue createdAt updatedAt");
 
     if (!task) {
         return null;

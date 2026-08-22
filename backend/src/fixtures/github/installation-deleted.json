@@ -1,0 +1,10 @@
+{
+  "action": "deleted",
+  "installation": {
+    "id": 12345678,
+    "app_id": 12345,
+    "account": { "id": 42, "login": "octo-org", "type": "Organization" },
+    "repository_selection": "selected",
+    "permissions": { "metadata": "read" }
+  }
+}

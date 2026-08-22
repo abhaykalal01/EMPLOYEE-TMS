@@ -1,0 +1,14 @@
+{
+  "action": "added",
+  "installation": {
+    "id": 12345678,
+    "app_id": 12345,
+    "account": { "id": 42, "login": "octo-org", "type": "Organization" },
+    "repository_selection": "selected",
+    "permissions": { "metadata": "read", "issues": "read" }
+  },
+  "repositories_added": [
+    { "id": 987654321, "name": "employee-tms", "full_name": "octo-org/employee-tms" }
+  ],
+  "repositories_removed": []
+}

@@ -7,6 +7,7 @@ import Task from "@/models/Task";
 import User from "@/models/User";
 import { connectDB } from "@/lib/db";
 import { createNotification, emitNotification } from "@/lib/notifications";
+import { nextTaskKey } from "@/lib/taskKey";
 import { queueEmail } from "@/lib/mail";
 import { taskAssignedEmailTemplate, taskStatusChangedEmailTemplate } from "@/lib/emailTemplates";
 import {
@@ -17,6 +18,7 @@ import {
     getTaskById,
     getTaskStatsForUser,
 } from "@/services/taskService";
+import { requireTaskAccess } from "@/services/githubIssueService";
 
 const VALID_STATUSES = ["Pending", "In Progress", "Completed"];
 
@@ -107,6 +109,7 @@ export async function myTaskStats(req, res) {
 
 export async function taskById(req, res) {
     try {
+        await requireTaskAccess({ taskId: req.params.id, user: req.user });
         const task = await getTaskById(req.params.id);
 
         if (!task) {
@@ -115,6 +118,12 @@ export async function taskById(req, res) {
 
         return res.json({ task });
     } catch (error) {
+        if (error.message?.includes("not authorized")) {
+            return res.status(403).json({ error: error.message });
+        }
+        if (error.message === "Invalid task id.") {
+            return res.status(404).json({ error: "Task not found." });
+        }
         console.error("GET /api/tasks/:id error:", error);
         return res.status(500).json({ error: error.message || "Failed to fetch task" });
     }
@@ -146,6 +155,8 @@ export async function createTask(req, res) {
             taskData.assignedTo = assignedTo;
         }
 
+        taskData.taskKey = await nextTaskKey();
+
         const task = await Task.create(taskData);
 
         if (task.assignedTo) {
@@ -169,7 +180,7 @@ export async function createTask(req, res) {
             }
         }
 
-        return res.status(201).json({ success: true, task: { _id: task._id.toString(), title: task.title, status: task.status } });
+        return res.status(201).json({ success: true, task: { _id: task._id.toString(), title: task.title, status: task.status, taskKey: task.taskKey } });
     } catch (error) {
         console.error("Create task error:", error);
         return res.status(500).json({ error: error.message || "Failed to create task" });

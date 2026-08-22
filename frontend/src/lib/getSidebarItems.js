@@ -7,6 +7,8 @@ export function getSidebarItems(role) {
             { href: "/dashboard/employees", label: "Employees", icon: "Users" },
             { href: "/dashboard/reports", label: "Reports", icon: "BarChart3" },
             { href: "/dashboard/settings/email-test", label: "Email Test", icon: "Mail" },
+            { href: "/dashboard/settings/github", label: "GitHub", icon: "Github" },
+            { href: "/dashboard/settings/github/repositories", label: "Repositories", icon: "Code2" },
             { href: "/dashboard/settings/profile", label: "Profile", icon: "User" },
             { href: "/dashboard/settings", label: "Settings", icon: "Settings" },
         ];
@@ -15,6 +17,7 @@ export function getSidebarItems(role) {
     return [
         { href: "/dashboard", label: "Dashboard", icon: "LayoutDashboard" },
         { href: "/dashboard/my-tasks", label: "My Tasks", icon: "CheckSquare" },
+        { href: "/dashboard/settings/github", label: "GitHub", icon: "Github" },
         { href: "/dashboard/settings/profile", label: "Profile", icon: "User" },
         { href: "/dashboard/settings", label: "Settings", icon: "Settings" },
     ];

@@ -1,0 +1,6 @@
+{
+  "action": "opened",
+  "installation": { "id": 12345678 },
+  "repository": { "id": 987654321, "full_name": "octo-org/employee-tms" },
+  "pull_request": { "id": 11223344, "number": 12, "node_id": "PR_example", "title": "TMS-7: activity timeline", "body": "Implements TMS-7", "html_url": "https://github.com/octo-org/employee-tms/pull/12", "state": "open", "merged": false, "user": { "login": "octo-dev" }, "head": { "ref": "feature/tms-7" }, "base": { "ref": "main" } }
+}

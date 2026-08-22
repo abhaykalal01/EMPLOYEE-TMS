@@ -1,0 +1,6 @@
+{
+  "installation": { "id": 12345678 },
+  "repository": { "id": 987654321, "full_name": "octo-org/employee-tms" },
+  "ref": "refs/heads/main",
+  "commits": [{ "id": "0123456789abcdef", "message": "feat: implement TMS-7", "url": "https://github.com/octo-org/employee-tms/commit/0123456789abcdef", "timestamp": "2026-01-01T00:00:00Z", "author": { "name": "Octo Dev", "email": "octo@example.test" } }]
+}

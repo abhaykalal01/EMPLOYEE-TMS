@@ -45,3 +45,12 @@ export async function getTaskStatsForUser(user) {
     const data = await backendFetch("/api/tasks/stats");
     return data.stats;
 }
+
+export async function getIssueRepositoriesForTask(id) {
+    const data = await backendFetch(`/api/tasks/${encodeURIComponent(id)}/github-issue/repositories`);
+    return data.repositories || [];
+}
+
+export async function getGithubActivityForTask(id) {
+    return backendFetch(`/api/tasks/${encodeURIComponent(id)}/github-activity`);
+}

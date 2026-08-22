@@ -1,0 +1,11 @@
+{
+  "action": "closed",
+  "repository": { "id": 987654321, "full_name": "octo-org/employee-tms" },
+  "issue": {
+    "id": 11223344,
+    "number": 12,
+    "node_id": "I_kwDOExample",
+    "html_url": "https://github.com/octo-org/employee-tms/issues/12",
+    "state": "closed"
+  }
+}

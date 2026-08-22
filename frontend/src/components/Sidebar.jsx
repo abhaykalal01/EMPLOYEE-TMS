@@ -10,6 +10,7 @@ import {
     User,
     Users,
     BarChart3,
+    Code2,
     Settings,
     X,
 } from "lucide-react";
@@ -22,6 +23,8 @@ const iconMap = {
     User,
     Users,
     BarChart3,
+    Github: Code2,
+    Code2,
     Settings,
 };
 

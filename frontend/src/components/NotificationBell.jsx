@@ -53,9 +53,13 @@ export default function NotificationBell() {
 
         loadNotifications();
 
-        const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3000", { transports: ["websocket"] });
-        socket.on("connect", () => {
-            socket.emit("authenticate", { userId });
+        // The backend verifies the httpOnly JWT during the Socket.IO handshake.
+        // Credentials must therefore be included when the frontend (3000) talks
+        // to the Express/Socket.IO server (5000); the legacy `authenticate`
+        // payload is intentionally no longer trusted by the server.
+        const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000", {
+            transports: ["websocket"],
+            withCredentials: true,
         });
 
         socket.on("notification:new", (notification) => {

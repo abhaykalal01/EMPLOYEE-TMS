@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "nodemon",
     "start": "node --import ./register-alias.mjs server.js",
+    "test": "node --import ./register-alias.mjs --test \"src/**/*.test.js\"",
+    "backfill:task-keys": "node --import ./register-alias.mjs src/scripts/backfillTaskKeys.js",
+    "smoke:webhook": "node --import ./register-alias.mjs src/scripts/webhookSmokeTest.js",
     "email-test": "node --import ./register-alias.mjs src/lib/emailTest.js"
   },
   "dependencies": {
